@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lista de Presença - Sala dos Fofoqueiros</title>
+<style>
+    body { font-family: Arial, sans-serif; background: #f0f8ff; padding: 20px; text-align: center; }
+    h1 { color: #333; }
+    table { border-collapse: collapse; width: 80%; margin: 20px auto; background: white; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    th, td { border: 1px solid #ccc; padding: 10px; text-align: center; }
+    th { background-color: #87cefa; color: white; }
+    button { padding: 5px 10px; margin: 2px; cursor: pointer; border: none; border-radius: 5px; }
+    .presente { background: #32cd32; color: white; }
+    .falta { background: #ff4c4c; color: white; }
+</style>
+</head>
+<body>
+<h1>Lista de Presença</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>Participante</th>
+            <th>Ações</th>
+            <th>Faltas</th>
+        </tr>
+    </thead>
+    <tbody id="listaParticipantes">
+        <!-- Preenchido pelo JS -->
+    </tbody>
+</table>
+
+<script>
+const participantes = [
+    { nome: 'Alexandre', faltas: 0 },
+    { nome: 'Miguel', faltas: 0 },
+    { nome: 'Ana', faltas: 0 },
+    { nome: 'Filipe', faltas: 0 },
+    { nome: 'João Vitor (Presidente)', faltas: 0 }
+];
+
+function atualizarLista() {
+    const tbody = document.getElementById('listaParticipantes');
+    tbody.innerHTML = '';
+    participantes.forEach((p, index) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${p.nome}</td>
+            <td>
+                <button class="presente" onclick="marcarPresenca(${index})">Presente</button>
+                <button class="falta" onclick="marcarFalta(${index})">Faltou</button>
+            </td>
+            <td id="faltas-${index}">${p.faltas}</td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+function marcarPresenca(index) {
+    alert(`${participantes[index].nome} está presente! ✅`);
+}
+
+function marcarFalta(index) {
+    participantes[index].faltas += 1;
+    document.getElementById(`faltas-${index}`).innerText = participantes[index].faltas;
+}
+
+atualizarLista();
+</script>
+</body>
+</html>
